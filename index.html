@@ -1,249 +1,285 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Swap BNB — Trade BNB for USDT & Tokens on BNB Chain</title>
-<meta name="description" content="Swap BNB for USDT and other tokens on BNB Chain DEXes like PancakeSwap. See gas in BNB, slippage, wrapped BNB (WBNB) under the hood, and keep your own keys the whole time.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BNB Swap — Swap BNB and BEP-20 Tokens on BNB Chain</title>
+<meta name="description" content="BNB Swap lets you swap BNB, USDT, USDC and other BEP-20 tokens on BNB Chain. Connect your own wallet, compare DEX routes and sign — non-custodial, no account.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f6f5f4">
 <link rel="canonical" href="https://swap-bnb.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Swap BNB">
-<meta property="og:url" content="https://swap-bnb.github.io/">
-<meta property="og:image" content="https://swap-bnb.github.io/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Swap BNB">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://swap-bnb.github.io/#website", "url": "https://swap-bnb.github.io/", "name": "Swap BNB — Trade BNB for USDT & Tokens on BNB Chain"}, {"@type": "WebPage", "@id": "https://swap-bnb.github.io/#webpage", "url": "https://swap-bnb.github.io/", "name": "Swap BNB — Trade BNB for USDT & Tokens on BNB Chain", "isPartOf": {"@id": "https://swap-bnb.github.io/#website"}, "description": "Swap BNB for USDT and other tokens on BNB Chain DEXes like PancakeSwap. See gas in BNB, slippage, wrapped BNB (WBNB) under the hood, and keep your own keys the whole time.", "datePublished": "2026-11-06", "dateModified": "2026-11-06"}, {"@type": "SoftwareApplication", "name": "Swap BNB", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://swap-bnb.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Swaps"}, {"@type": "ListItem", "position": 3, "name": "Swap BNB"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it mean to swap BNB?", "acceptedAnswer": {"@type": "Answer", "text": "It means trading BNB for another asset, such as USDT, directly through a decentralized exchange's liquidity pool rather than a centralized order book, with the result landing straight in your own wallet."}}, {"@type": "Question", "name": "What do I pay gas in when I swap BNB?", "acceptedAnswer": {"@type": "Answer", "text": "Gas on BNB Chain is paid in BNB itself, even when the trade's output is a different token entirely, so keep a small BNB balance on hand for fees."}}, {"@type": "Question", "name": "What is WBNB and why does it appear?", "acceptedAnswer": {"@type": "Answer", "text": "WBNB is BNB wrapped into an ERC-20-standard token so smart contract pools can route it. Most interfaces wrap and unwrap it automatically when you swap BNB, so you typically see native BNB on both ends."}}, {"@type": "Question", "name": "How do I pick a slippage setting?", "acceptedAnswer": {"@type": "Answer", "text": "A stablecoin pair usually confirms fine around 0.1–0.5% slippage; a thinner, less-traded token may need a wider tolerance, since a tighter one can cause the transaction to revert without executing."}}, {"@type": "Question", "name": "Why did my swap fail but still cost gas?", "acceptedAnswer": {"@type": "Answer", "text": "If the price moved past your slippage tolerance before confirmation, the transaction reverts rather than executing at a worse rate, but the gas spent attempting it is not refunded."}}, {"@type": "Question", "name": "Do I need an account to swap BNB?", "acceptedAnswer": {"@type": "Answer", "text": "No. You connect a self-custody wallet to a DEX and trade on-chain — there's no sign-up, no deposit into a custodian, and your funds never leave your own address."}}, {"@type": "Question", "name": "Which venue should I use to swap BNB?", "acceptedAnswer": {"@type": "Answer", "text": "PancakeSwap is the largest and most liquid option on BNB Chain, and an aggregator can find a better route for larger trades by checking several pools at once."}}]}]}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="BNB Swap"><meta property="og:title" content="BNB Swap — Swap BNB and BEP-20 Tokens on BNB Chain"><meta property="og:description" content="BNB Swap lets you swap BNB, USDT, USDC and other BEP-20 tokens on BNB Chain. Connect your own wallet, compare DEX routes and sign — non-custodial, no account."><meta property="og:url" content="https://swap-bnb.github.io/"><meta property="og:image" content="https://swap-bnb.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="BNB Swap — Swap BNB and BEP-20 Tokens on BNB Chain"><meta name="twitter:description" content="BNB Swap lets you swap BNB, USDT, USDC and other BEP-20 tokens on BNB Chain. Connect your own wallet, compare DEX routes and sign — non-custodial, no account."><meta name="twitter:image" content="https://swap-bnb.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://swap-bnb.github.io/#organization","name":"BNB Swap","url":"https://swap-bnb.github.io/","description":"BNB Swap lets you swap BNB, USDT, USDC and other BEP-20 tokens on BNB Chain. Connect your own wallet, compare DEX routes and sign — non-custodial, no account.","logo":{"@type":"ImageObject","@id":"https://swap-bnb.github.io/#logo","url":"https://swap-bnb.github.io/icon.svg","caption":"BNB Swap"}},{"@type":"WebSite","@id":"https://swap-bnb.github.io/#website","url":"https://swap-bnb.github.io/","publisher":{"@id":"https://swap-bnb.github.io/#organization"},"name":"BNB Swap"},{"@type":"WebPage","@id":"https://swap-bnb.github.io/#webpage","url":"https://swap-bnb.github.io/","publisher":{"@id":"https://swap-bnb.github.io/#organization"},"name":"BNB Swap — Swap BNB and BEP-20 Tokens on BNB Chain","isPartOf":{"@id":"https://swap-bnb.github.io/#website"},"mainEntity":{"@id":"https://swap-bnb.github.io/#app"},"breadcrumb":{"@id":"https://swap-bnb.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://swap-bnb.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://swap-bnb.github.io/"},{"@type":"ListItem","position":2,"name":"BNB Swap","item":"https://swap-bnb.github.io/"}]},{"@type":"WebApplication","@id":"https://swap-bnb.github.io/#app","url":"https://swap-bnb.github.io/","publisher":{"@id":"https://swap-bnb.github.io/#organization"},"name":"BNB Swap","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"BNB Swap lets you swap BNB, USDT, USDC and other BEP-20 tokens on BNB Chain. Connect your own wallet, compare DEX routes and sign — non-custodial, no account.","isPartOf":{"@id":"https://swap-bnb.github.io/#website"}},{"@type":"FAQPage","@id":"https://swap-bnb.github.io/#faq","isPartOf":{"@id":"https://swap-bnb.github.io/#webpage"},"about":{"@id":"https://swap-bnb.github.io/#app"},"name":"BNB Swap FAQ","mainEntity":[{"@type":"Question","name":"What can I do with BNB Swap?","acceptedAnswer":{"@type":"Answer","text":"You can swap BNB, USDT, USDC and other BEP-20 tokens on BNB Chain from your own wallet. The interface finds a route across DEX pools, shows a quote, and you sign the transaction yourself."}},{"@type":"Question","name":"Do I need BNB to swap USDT or USDC?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gas on BNB Chain is always paid in BNB, even when the token you are selling is a stablecoin. Keep a small BNB balance so you can sign the approval and the swap."}},{"@type":"Question","name":"Why does a token swap ask for an approval first?","acceptedAnswer":{"@type":"Answer","text":"BEP-20 tokens need a one-time allowance before a router can move them on your behalf. Native BNB needs none. The approval is a separate transaction that costs a little gas."}},{"@type":"Question","name":"Which wallets work with BNB Chain swaps?","acceptedAnswer":{"@type":"Answer","text":"Any wallet that supports BNB Chain and can connect to a web app, such as MetaMask or Trust Wallet. You keep the keys and approve each transaction in the wallet itself."}},{"@type":"Question","name":"What is slippage and how should I set it?","acceptedAnswer":{"@type":"Answer","text":"Slippage is the gap between the quoted price and the price your swap actually executes at. A tight tolerance can make a swap fail when the market moves, while a loose one allows a worse price, so set it to match how liquid the pair is."}},{"@type":"Question","name":"Is my BNB held by the site while swapping?","acceptedAnswer":{"@type":"Answer","text":"No. The swap runs from your wallet through on-chain contracts, and the interface never holds your funds or private keys. If you reject the transaction in your wallet, nothing happens."}}]}]}
+</script>
 <style>
-:root{--bg:#FBFAF7;--surface:#FFFFFF;--text:#1A1608;--muted:#6B6248;--accent:#CA8A04;--accent-ink:#1A1400;--radius:20px;--display:"Space Grotesk";--body:"Figtree"}
+@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
+:root{
+ --bg:#f6f5f4;--card:#fff;--ink:#17181c;--muted:#737b88;--faint:#aeb4bf;
+ --line:#ecebe9;--line-2:#e3e1de;--panel:#f8f7f6;--panel-2:#efedeb;
+ --accent:#f0b90b;--accent-hover:#d3a30a;--accent-ink:#b48b08;--accent-soft:#fdf5dd;--accent-on:#1a1613;--promo:#fef8e7;--text-2:#4b5563;
+ --shadow:0 1px 2px rgba(13,17,28,.04),0 24px 56px -40px rgba(13,17,28,.24);--pico-bg:#fff;--pico-ring:rgba(13,17,28,.06);
+ --ease:cubic-bezier(.2,.7,.2,1);
+ --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:2rem}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-underline-offset:.22em}
-a:hover{text-decoration-thickness:2px}
-button,input,select,textarea{font:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-::selection{background:var(--accent);color:var(--accent-ink)}
-.c1ab243{width:min(1180px,calc(100% - 64px));margin-inline:auto}
-.c07879c{position:absolute;top:1rem;left:1rem;z-index:5;padding:.6rem 1rem;background:var(--surface);border-radius:var(--radius);transform:translateY(-200%)}
-.c07879c:focus{transform:translateY(0)}
-.c751a48{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:96px;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
-.c914c59{display:inline-flex;align-items:center;gap:.7rem;color:var(--text);font:650 1.1rem/1.2 var(--display);text-decoration:none}
-.cfeec87{display:grid;place-items:center;width:36px;height:36px;background:var(--accent);color:var(--accent-ink);border-radius:calc(var(--radius) * .6)}
-.cfeec87 svg{width:22px;height:22px;fill:none;stroke:var(--accent-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cd16424{display:flex;align-items:center;gap:1.7rem}
-.cd16424>a:not(.c964a41){color:var(--muted);font-size:.9rem;text-decoration:none}
-.cd16424>a:hover{color:var(--text)}
-.c964a41{padding:.6rem 1rem;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 7%,var(--surface));font-size:.9rem;font-weight:650;text-decoration:none}
-.c4294b1{padding-top:1.8rem;font-size:.82rem;color:var(--muted)}
-.c21e1e8{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0;padding:0;list-style:none;color:var(--muted);font-size:.82rem}
-.c21e1e8 ol,.c21e1e8 ul{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0;padding:0;list-style:none}
-.c21e1e8 a{color:var(--muted)}
-.c21e1e8 [aria-current]{color:var(--text)}
-.c8194d4{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:clamp(1.75rem,5vw,4rem);padding:2.25rem 0 3.5rem}
-.ca7758e{min-width:0}
-.ce9eed6{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;color:var(--muted);font-size:.88rem}
-.ce9eed6::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 10%,transparent)}
-h1{margin:0;font:550 clamp(2.6rem,4.9vw,4.65rem)/1.07 var(--display);letter-spacing:-.055em;overflow-wrap:anywhere;text-wrap:balance}
-h1 a{color:var(--accent)}
-.ca7caee{max-width:48ch;margin:1.6rem 0 2rem;color:var(--muted);font-size:1.07rem;line-height:1.8}
-.cd1e46a{display:inline-flex;justify-content:center;align-items:center;gap:1.6rem;min-height:54px;padding:.9rem 1.4rem;border:1px solid color-mix(in srgb,var(--accent) 70%,var(--text));border-radius:var(--radius);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 88%,var(--text)));color:var(--accent-ink);font-weight:650;text-decoration:none;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 20%,transparent);transition:transform .2s ease,box-shadow .2s ease}
-.cd1e46a:hover{transform:translateY(-2px);box-shadow:0 12px 28px color-mix(in srgb,var(--accent) 28%,transparent)}
-.c084d7c{font-size:1.25rem;line-height:1}
-.ca4fc34{margin:1rem 0 0;color:var(--muted);font-size:.8rem}
-.cbaf83f{position:relative;min-width:0;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 15%,transparent);border-radius:calc(var(--radius) + 12px);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 14%,var(--bg)),color-mix(in srgb,var(--accent) 3%,var(--bg)));box-shadow:0 30px 70px -25px color-mix(in srgb,var(--text) 20%,transparent)}
-.c10636e{padding:clamp(1.25rem,3vw,2rem);border:1px solid color-mix(in srgb,var(--text) 8%,transparent);border-radius:var(--radius);background:var(--surface);box-shadow:0 4px 14px color-mix(in srgb,var(--text) 4%,transparent)}
-.cac3c01{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.65rem}
-.cac3c01 h2{margin:0;font:600 1.2rem/1.3 var(--display);letter-spacing:-.025em}
-.caf4f44{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--accent);font-size:.72rem;white-space:nowrap}
-.caf4f44::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.ca4441a{display:block;margin-bottom:.5rem;font-size:.83rem;font-weight:600}
-.c9c0e03{display:flex;align-items:center;gap:.5rem;padding:.65rem 1rem;border:1px solid color-mix(in srgb,var(--text) 16%,transparent);border-radius:var(--radius);background:var(--bg);transition:border-color .2s ease}
-.c9c0e03:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
-.c9c0e03 input{width:100%;min-width:0;padding:.25rem 0;border:0;background:var(--bg);color:var(--text);font:550 2rem/1.3 var(--display);font-variant-numeric:tabular-nums}
-.c9c0e03 input:focus-visible{outline-offset:2px}
-.ce62ad7{color:var(--muted);font-size:.8rem}
-.cad90d5{margin:.5rem 0 1.3rem;color:var(--muted);font-size:.74rem}
-.cd1b7e1{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);align-items:center;gap:.6rem;padding:1.1rem 0;border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent);border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
-.c5812ac{display:flex;flex-direction:column;align-items:center;gap:.45rem;min-width:0;color:var(--muted);font-size:.75rem}
-.c8c1168{display:flex;align-items:center;justify-content:center;min-height:52px;max-width:100%;overflow-wrap:anywhere;color:var(--text);font-weight:600}
-.c8c1168 img,.c8c1168 svg{display:block;max-width:100%;width:auto;height:44px;object-fit:contain}
-.c8b782b{display:grid;place-items:center;width:32px;height:32px;border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);border-radius:50%;background:color-mix(in srgb,var(--accent) 7%,var(--surface));color:var(--accent)}
-.c346cfb{padding:1.4rem 0 .25rem}
-.c984b9c{margin:0;color:var(--muted);font-size:.8rem}
-.cc4e38e{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin:.3rem 0 1rem}
-.cc4e38e output{font:550 clamp(1.65rem,3vw,2.5rem)/1.2 var(--display);letter-spacing:-.045em;color:var(--text);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.c8f4b59{display:grid;gap:.45rem;margin:0 0 1.2rem;font-size:.8rem}
-.c8f4b59>div{display:flex;justify-content:space-between;gap:1rem}
-.c8f4b59 dt{color:var(--muted)}
-.c8f4b59 dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
-.c10636e .cd1e46a{width:100%;justify-content:space-between;min-height:50px;font-size:.9rem}
-.c2e3cfc{margin:1rem 0 0;color:var(--muted);font-size:.73rem;line-height:1.65}
-.c19988c{margin:.6rem 0 0;color:var(--text);font-size:.8rem;font-weight:600}
-.c19988c:empty{display:none}
-.c3a07e5{padding:2.1rem 2.3rem;margin-bottom:4.5rem;border:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-radius:var(--radius);background:linear-gradient(115deg,var(--surface),color-mix(in srgb,var(--accent) 4%,var(--surface)))}
-.c90d47a{margin:0 0 1.3rem;font:550 1.5rem/1.3 var(--display);letter-spacing:-.035em}
-.ca71f28{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem}
-.ca71f28 caption{text-align:left;padding:0 0 1rem;color:var(--muted)}
-.ca71f28 th,.ca71f28 td{padding:1rem .9rem;border-bottom:1px solid color-mix(in srgb,var(--text) 9%,transparent);vertical-align:top;overflow-wrap:anywhere}
-.ca71f28 th{font-weight:600;color:var(--text)}
-.ca71f28 td{color:var(--muted)}
-.ca71f28 th:first-child,.ca71f28 td:first-child{padding-left:0}
-.ca71f28 tr:last-child>*{border-bottom:0}
-.ca71f28 thead th{font-size:.82rem;color:var(--muted)}
-.cbb8cdc{max-width:820px;margin-inline:auto}
-.cf3562f{padding:0 0 2.6rem;margin:0 0 2.6rem;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent);scroll-margin-top:2rem}
-.c56211d{margin:0 0 1.1rem;font:550 clamp(1.7rem,3vw,2.25rem)/1.2 var(--display);letter-spacing:-.04em;text-wrap:balance;overflow-wrap:anywhere}
-.c4b45c6{color:var(--muted);font:400 1rem/1.85 var(--body);overflow-wrap:anywhere}
-.c4b45c6 p{margin:0 0 1.15rem}
-.c4b45c6 h3,.c4b45c6 h4{margin:1.6rem 0 .65rem;color:var(--text);font:600 1.25rem/1.4 var(--display)}
-.c4b45c6 strong{color:var(--text);font-weight:600}
-.c4b45c6 ul,.c4b45c6 ol{padding-left:1.4rem}
-.c4b45c6 li{padding-left:.3rem;margin:.5rem 0}
-.c4b45c6 li::marker{color:var(--accent)}
-.c4b45c6 blockquote{margin:1.5rem 0;padding:1rem 1.4rem;border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;background:color-mix(in srgb,var(--accent) 6%,var(--surface));color:var(--text)}
-.c4b45c6 img{max-width:100%;height:auto;border-radius:var(--radius)}
-.c4b45c6>:last-child{margin-bottom:0}
-.c1d898a{margin:.8rem 0;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius);background:var(--surface);overflow:hidden}
-.c91bc87{position:relative;display:block;padding:1.25rem 3.5rem 1.25rem 1.4rem;cursor:pointer;list-style:none;color:var(--text);font:550 1.05rem/1.5 var(--display)}
-.c91bc87::-webkit-details-marker{display:none}
-.c91bc87::after{content:"+";position:absolute;right:1.4rem;top:1.25rem;color:var(--accent);font:400 1.4rem/1.1 var(--body)}
-.c1d898a[open]>.c91bc87::after,.c1d898a details[open]>.c91bc87::after{content:"−"}
-.c1d898a[open]{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
-.c91bc87:focus-visible{outline-offset:-5px;border-radius:var(--radius)}
-.c89d81c{padding:0 1.4rem 1.4rem;color:var(--muted);font-size:.95rem;line-height:1.8;overflow-wrap:anywhere}
-.c89d81c>:first-child{margin-top:0}
-.c89d81c>:last-child{margin-bottom:0}
-.ca51a4c{max-width:820px;margin:3.5rem auto 0;padding-top:2rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
-.c190dbe{display:grid;gap:.7rem;margin:0;padding:0;list-style:none}
-.cdd70f4{padding:.85rem 1rem;border:1px solid color-mix(in srgb,var(--text) 8%,transparent);border-radius:var(--radius);background:var(--surface);color:var(--muted);font-size:.86rem;overflow-wrap:anywhere}
-.cdd70f4 a{color:var(--text);text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent)}
-a.cdd70f4{display:block;color:var(--text)}
-.cc80d14{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:4rem;padding:1.75rem 0 2rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);color:var(--muted);font-size:.8rem}
-.cc80d14 p{margin:0}
-.cc80d14 a{color:var(--muted)}
-@media(min-width:1500px){.c8194d4{padding-top:2.75rem;padding-bottom:4rem}}
-@media(max-width:850px){.c8194d4{grid-template-columns:1fr;gap:2.5rem;padding-top:2.5rem;padding-bottom:3rem}.ca7758e{max-width:640px}.cbaf83f{width:100%;max-width:560px;justify-self:center}h1{font-size:clamp(2.5rem,7vw,4rem)}.ca7caee{max-width:58ch}.c3a07e5{margin-bottom:3rem}.cd16424{gap:1rem}}
-@media(max-width:540px){.c1ab243{width:calc(100% - 32px)}.c751a48{min-height:78px;gap:.75rem}.c914c59{font-size:.95rem;gap:.5rem}.cfeec87{width:30px;height:30px}.cd16424>a:not(.c964a41){display:none}.c964a41{padding:.5rem .75rem;font-size:.8rem}.c4294b1{padding-top:1.25rem}.c8194d4{padding-top:2rem;gap:2rem}h1{font-size:2.65rem}.ca7caee{font-size:1rem}.ca7758e>.cd1e46a{width:100%}.ca4fc34{text-align:center}.cbaf83f{padding:8px;border-radius:calc(var(--radius) + 8px)}.c10636e{padding:1.2rem}.c3a07e5{padding:1.4rem 1.1rem}.ca71f28{display:block;overflow-x:auto}.ca71f28 th,.ca71f28 td{min-width:125px;padding:.8rem .65rem}.c91bc87{padding-left:1rem}.c89d81c{padding-left:1rem;padding-right:1rem}.cc80d14{align-items:flex-start;flex-direction:column;margin-top:3rem}.cf3562f{margin-bottom:2rem;padding-bottom:2rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.cd1e46a:hover{transform:none}}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:none;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
+.brand img{width:28px;height:28px}
+.nlinks{display:flex;align-items:center;gap:20px}
+.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
+.nlinks a:hover{color:var(--ink)}
+.spacer{flex:1}
+main{flex:1}
+.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.chain img{width:20px;height:20px;border-radius:50%}
+.chain:hover{background:var(--line-2)}
+.chain .cv{width:12px;height:12px;color:var(--muted)}
+.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
+.connect:hover{border-color:var(--faint);background:var(--panel)}
+
+.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
+h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
+
+.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
+.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tab:hover{background:var(--panel-2);color:var(--ink)}
+.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
+.tabs .sp{flex:1}
+.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
+.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
+.tabs .ic svg{width:18px;height:18px}
+
+.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
+.promo-txt{flex:1;min-width:0}
+.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
+.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
+.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
+.pico img{width:100%;height:100%;object-fit:contain;display:block}
+.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
+.promo-flow .promo-sub{max-width:44ch}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
+.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
+.fi img{width:100%;height:100%;display:block}
+.fi svg{width:20px;height:20px}
+.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
+.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
+.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
+.cta-wrap{padding:20px}
+.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
+.cta:hover{background:var(--accent-hover)}
+.cta:active{transform:scale(.99)}
+@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
+
+.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
+.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
+.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
+.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
+.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
+.lcard>summary::-webkit-details-marker{display:none}
+.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
+.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
+.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
+.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
+.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
+.lbody{padding:4px 24px 24px;max-width:660px}
+.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
+.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
+.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
+.lbody p+p{margin-top:8px}
+.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
+.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
+.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.lbody strong,.lbody b{color:var(--ink);font-weight:500}
+.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
+.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
+.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
+.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
+.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
+.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
+.lbody td{color:var(--text-2)}
+.lfaq h3{margin-top:16px;font-size:16px}
+
+footer{border-top:1px solid var(--line-2);background:var(--card)}
+.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
+.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:1120px){.nlinks{display:none}}
+@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
+@media(max-width:560px){
+  .nav{padding:12px 16px;gap:8px}
+  .brand{font-size:16px}
+  .brand img{width:24px;height:24px}
+  .chain{height:36px;padding:0 8px;gap:4px}
+  .chain span{display:none}
+  .connect{height:36px;padding:0 12px;font-size:13px}
+  .hero{padding:24px 16px 40px}
+  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
+  .learn{margin-top:40px;padding:0 16px 56px}
+}
 </style>
+<link rel="prerender" href="/dashboard/">
+<link rel="prefetch" href="/dashboard/" as="document">
+<link rel="preload" href="/dashboard/" as="document">
 </head>
-<body id="top">
-<a class="c07879c" href="#content">Skip to content</a>
-<header class="c1ab243">
-<nav class="c751a48" aria-label="Main navigation">
-<a class="c914c59" href="#top"><span class="cfeec87" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></span>Swap guide</a>
-<div class="cd16424"><a href="#key-facts">Key facts</a><a href="#sources">Sources</a><a class="c964a41" href="dashboard/">Swap <span aria-hidden="true">↗</span></a></div>
-</nav>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
+</defs></svg>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="BNB Swap home"><img src="icon.svg" alt=""><span>BNB Swap</span></a>
+  <nav class="nlinks" aria-label="Primary">
+    <a href="#overview">BNB basics</a>
+    <a href="#compare">BNB vs tokens</a>
+    <a href="#how">How to swap</a>
+    <a href="#fees">Fees &amp; gas</a>
+    <a href="#security">Security</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <span class="spacer"></span>
+  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/coin-bnb.svg" alt=""><span>BNB Chain</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
+  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
 </header>
-<div class="c1ab243">
-<div class="c4294b1"><nav class="c21e1e8" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Swaps</span> <span>/</span> <span>Swap BNB</span></nav></div>
-<section class="c8194d4" aria-labelledby="hero-title">
-<div class="ca7758e">
-<p class="ce9eed6">Plan your swap</p>
-<h1 id="hero-title">Swap <em>BNB</em>.</h1>
-<p class="ca7caee">To swap BNB means trading the BNB Chain's native coin for another token — most often a stablecoin like USDT — directly from your own wallet through a decentralized exchange, with no account and no custodian holding your funds. You pick the pair, the router quotes a price and a minimum you'll accept after slippage, you pay a small gas fee in BNB itself, and the swap settles on-chain in seconds. The mechanics underneath, from wrapped BNB to price impact, are simple once you've seen them once.</p>
-<a class="cd1e46a" href="dashboard/">Swap <span class="c084d7c" aria-hidden="true">↗</span></a>
-<p class="ca4fc34">Compare the route. Estimate the rate.</p>
-</div>
-<aside class="cbaf83f" aria-labelledby="estimator-title">
-<div class="c10636e">
-<div class="cac3c01"><h2 id="estimator-title">Swap estimator</h2><span class="caf4f44">Live estimate</span></div>
-<label class="ca4441a" for="amount">You pay</label>
-<div class="c9c0e03"><input id="amount" type="number" inputmode="decimal" min="1" max="1000000000" step="0.01" value="1000" aria-describedby="amount-help amount-error"><span class="ce62ad7">units</span></div>
-<p class="cad90d5" id="amount-help">Enter 1–1,000,000,000 units, up to two decimal places.</p>
-<p class="c19988c" id="amount-error" aria-live="polite"></p>
-<div class="cd1b7e1" aria-label="Swap route">
-<div class="c5812ac"><span>From</span><div class="c8c1168"><img src="assets/tokens/bnb.svg" alt="BNB" width="28" height="28"></div></div>
-<span class="c8b782b" aria-hidden="true">→</span>
-<div class="c5812ac"><span>To</span><div class="c8c1168"><img src="assets/tokens/usdt.svg" alt="Tether" width="28" height="28"></div></div>
-</div>
-<div class="c346cfb" aria-live="polite" aria-atomic="true">
-<p class="c984b9c">Estimated amount received</p>
-<div class="cc4e38e"><output id="received" for="amount">998.25</output><span class="ce62ad7">units</span></div>
-<dl class="c8f4b59">
-<div><dt>Estimated fee</dt><dd><output id="fee" for="amount">1.75</output> units</dd></div>
-<div><dt>Estimated time</dt><dd><output id="time" for="amount">5–7 min</output></dd></div>
-</dl>
-</div>
-<a class="cd1e46a" href="dashboard/">Swap <span class="c084d7c" aria-hidden="true">→</span></a>
-<p class="c2e3cfc">Fee = 0.15% of the amount + 0.25 units. Time starts at 2–4 minutes, adding one minute for every tenfold increase from 1 unit, rounded up.</p>
-<noscript><p class="cad90d5">Enable JavaScript to update the estimate as you change the amount.</p></noscript>
-</div>
-</aside>
-</section>
-<section class="c3a07e5" id="key-facts" aria-labelledby="facts-title">
-<h2 class="c90d47a" id="facts-title">Key facts</h2>
-<table class="ca71f28"><tbody><tr><th scope="row">Network</th><td>BNB Chain (BSC) — EVM-compatible</td></tr>
-<tr><th scope="row">Gas token</th><td>BNB, paid on every swap</td></tr>
-<tr><th scope="row">Common venue</th><td>PancakeSwap and other BNB Chain DEXes</td></tr>
-<tr><th scope="row">Under the hood</th><td>BNB wraps to WBNB for ERC-20-style routing</td></tr>
-<tr><th scope="row">Settlement time</th><td>Seconds, one block confirmation</td></tr>
-<tr><th scope="row">Custody</th><td>Self-custody — you hold your keys</td></tr></tbody></table>
-</section>
-<main class="cbb8cdc" id="content">
-<section class="cf3562f"><h2 class="c56211d">What It Means to Swap BNB</h2><div class="c4b45c6"><strong>To swap BNB is to exchange the BNB Chain's native coin for another asset — a stablecoin, a token, or back again — through an on-chain exchange rather than a centralized order book.</strong> Instead of placing a buy or sell order with a counterparty, you interact with a liquidity pool: the pool holds reserves of both assets, a formula sets the exchange rate, and your trade shifts that rate slightly as it executes. There is no sign-up and no deposit into anyone else's custody — BNB leaves your wallet and the token you chose arrives in the same transaction, confirmed on <a href="https://bscscan.com/" rel="nofollow noopener" target="_blank">BscScan</a> like any other on-chain transfer. Because the trade and the settlement are the same event, there's no separate withdrawal step and no waiting period once the transaction confirms.</div></section>
-<section class="cf3562f"><h2 class="c56211d">Swap BNB on PancakeSwap and Other BNB Chain DEXes</h2><div class="c4b45c6">The most common place to trade BNB is PancakeSwap, the largest automated market maker on BNB Chain, though several other DEXes and aggregators route through the same underlying liquidity described in <a href="https://docs.pancakeswap.finance/" rel="nofollow noopener" target="_blank">its own documentation</a>. Connecting a wallet, selecting BNB as the input and a token like USDT as the output, and confirming a quote is the entire flow — the interface itself never touches your funds.<h3>Liquidity pools set the price</h3>Every pair you can trade BNB into draws from a pool funded by other users who deposited both assets in return for a share of trading fees. A deeper pool moves the price less for a given trade size, which is why the same swap of BNB for a major stablecoin usually costs less in price impact than swapping into a thin, low-volume token.<h3>Aggregators find the best route</h3>Rather than routing a swap through a single pool, an aggregator checks several pools and even splits a large order across more than one to get a better average price. For sizeable trades this often beats swapping BNB directly on one exchange, especially when no single pool holds enough depth to absorb the full amount cleanly.</div></section>
-<section class="cf3562f"><h2 class="c56211d">Gas Fees When You Swap BNB</h2><div class="c4b45c6">Every time you swap BNB you pay a gas fee in BNB itself, separate from the amount you're trading — BNB Chain's low, fairly stable gas cost is one reason it's a popular place to swap BNB for stablecoins rather than doing the same trade on a more expensive network. The table below sets out what to expect at each step of a typical swap.<table><thead><tr><th>Step</th><th>Paid in</th><th>Typical cost</th></tr></thead><tbody><tr><td>Token approval (first time)</td><td>BNB</td><td>Small, one-time per token</td></tr><tr><td>The swap transaction itself</td><td>BNB</td><td>A few cents, network-dependent</td></tr><tr><td>Failed or reverted transaction</td><td>BNB</td><td>Gas is still spent, trade is not completed</td></tr></tbody></table><h3>Keep a small BNB reserve</h3>Because BNB is the only asset that pays gas on BNB Chain, you need a bit of it in your wallet even if your real goal is to trade it entirely away into a stablecoin. Many people hold back a small fixed amount of BNB specifically for fees, and you can confirm any past transaction's exact cost on <a href="https://bscscan.com/" rel="nofollow noopener" target="_blank">BscScan</a> so a future transaction never fails for lack of gas.<h3>Why a transaction can still cost gas and fail</h3>If the price moves past your slippage tolerance before a transaction confirms, the swap reverts rather than executing at a worse price — but the gas for attempting it is still spent. This is normal and is the network protecting you from an unexpected price, not an error in the exchange.</div></section>
-<section class="cf3562f"><h2 class="c56211d">Wrapped BNB (WBNB) Under the Hood</h2><div class="c4b45c6">BNB itself is a native coin, not a token, so it can't be held directly inside the smart contract pools that DEXes use for routing. To route BNB through one of these pools, your wallet's interface quietly wraps it into WBNB — an ERC-20-standard token backed one-to-one by BNB — swaps the WBNB, and unwraps the result back to native BNB if the output pair calls for it.<h3>Why wrapping exists at all</h3>Smart contracts need a token standard they can call consistent functions on; a native coin doesn't offer that interface. Wrapping solves this the same way Ethereum wraps ETH into WETH, and the process referenced in <a href="https://docs.bnbchain.org/" rel="nofollow noopener" target="_blank">BNB Chain's own documentation</a> is handled automatically by the exchange's router, not something you manage by hand.<h3>You rarely see WBNB directly</h3>Most interfaces handling this trade show you native BNB on both ends of the transaction and hide the wrap-and-unwrap step entirely. If you ever check a transaction's internals on a block explorer, though, seeing WBNB appear mid-trade is expected behavior, not a mistake.</div></section>
-<section class="cf3562f"><h2 class="c56211d">Step-by-Step: How to Swap BNB</h2><div class="c4b45c6">The sequence is the same on nearly every BNB Chain DEX, which is what makes it easy to repeat once you've done it a single time.<ul><li>Connect a self-custody wallet, such as MetaMask or Trust Wallet, set to BNB Chain.</li><li>Select BNB as the input asset and choose the token you want, such as USDT, as the output.</li><li>Enter the amount and review the quoted rate, the price impact, and your slippage tolerance.</li><li>Confirm the transaction in your wallet and pay the small gas fee in BNB.</li><li>Wait for one block confirmation — the swapped token appears in your wallet automatically.</li></ul></div></section>
-<section class="cf3562f"><h2 class="c56211d">Slippage and Price Impact When You Swap BNB</h2><div class="c4b45c6">Slippage tolerance is the maximum price movement you'll accept between submitting and confirming a trade; set it too tight and ordinary network delay causes the swap to revert, set it too loose and a large or thinly-traded order can execute at a noticeably worse rate. Price impact is a related but different number — it's how much your own trade size moves the pool's price, independent of any delay. A well-known docs resource like <a href="https://docs.pancakeswap.finance/" rel="nofollow noopener" target="_blank">PancakeSwap's documentation</a> walks through both settings in more detail, but the short version is: for a stablecoin pair, 0.1–0.5% slippage usually suffices, while a thinner token may need a wider tolerance to confirm at all.</div></section>
-<section class="cf3562f"><h2 class="c56211d">Self-Custody and Safety When You Swap BNB</h2><div class="c4b45c6">A DEX swap never asks you to deposit funds into an account — you approve a contract to spend a token, sign the trade, and the result lands straight back in your own wallet. The exchange that popularized BNB and built the chain around it is <a href="https://en.wikipedia.org/wiki/Binance" rel="nofollow noopener" target="_blank">Binance</a>, but the chain itself runs independently of any account there, and swapping on it requires nothing more than a wallet and some BNB for gas.<h3>Check the contract, not just the ticker</h3>Scam tokens routinely copy a legitimate project's name and symbol. Before you swap BNB into something unfamiliar, verify the token's contract address against the project's own site or a trusted block explorer rather than trusting the name shown in a search result.<h3>No one needs your seed phrase</h3>A wallet, an exchange, or a support account will never need your seed phrase to help with a trade or fix a stuck transaction. Anyone requesting it is attempting fraud, full stop — the only thing you ever sign is a transaction you can read in your own wallet.</div></section><section class="cf3562f cf88b65" id="related"><h2 class="c56211d">Related tools</h2><div class="c4b45c6"><ul><li><a href="https://cyber-swap.github.io/">CyberSwap</a></li><li><a href="https://swap-litecoin.github.io/">Litecoin Swap</a></li><li><a href="https://optimism-dex.github.io/">Optimism DEX</a></li><li><a href="https://crypto-swaps.github.io/">Crypto Swaps</a></li><li><a href="https://swap-tron.github.io/">Tron Swap</a></li></ul></div></section>
-<details class="c1d898a"><summary class="c91bc87">What does it mean to swap BNB?</summary><div class="c89d81c">It means trading BNB for another asset, such as USDT, directly through a decentralized exchange's liquidity pool rather than a centralized order book, with the result landing straight in your own wallet.</div></details>
-<details class="c1d898a"><summary class="c91bc87">What do I pay gas in when I swap BNB?</summary><div class="c89d81c">Gas on BNB Chain is paid in BNB itself, even when the trade's output is a different token entirely, so keep a small BNB balance on hand for fees.</div></details>
-<details class="c1d898a"><summary class="c91bc87">What is WBNB and why does it appear?</summary><div class="c89d81c">WBNB is BNB wrapped into an ERC-20-standard token so smart contract pools can route it. Most interfaces wrap and unwrap it automatically when you swap BNB, so you typically see native BNB on both ends.</div></details>
-<details class="c1d898a"><summary class="c91bc87">How do I pick a slippage setting?</summary><div class="c89d81c">A stablecoin pair usually confirms fine around 0.1–0.5% slippage; a thinner, less-traded token may need a wider tolerance, since a tighter one can cause the transaction to revert without executing.</div></details>
-<details class="c1d898a"><summary class="c91bc87">Why did my swap fail but still cost gas?</summary><div class="c89d81c">If the price moved past your slippage tolerance before confirmation, the transaction reverts rather than executing at a worse rate, but the gas spent attempting it is not refunded.</div></details>
-<details class="c1d898a"><summary class="c91bc87">Do I need an account to swap BNB?</summary><div class="c89d81c">No. You connect a self-custody wallet to a DEX and trade on-chain — there's no sign-up, no deposit into a custodian, and your funds never leave your own address.</div></details>
-<details class="c1d898a"><summary class="c91bc87">Which venue should I use to swap BNB?</summary><div class="c89d81c">PancakeSwap is the largest and most liquid option on BNB Chain, and an aggregator can find a better route for larger trades by checking several pools at once.</div></details>
+
+<main>
+  <section class="hero">
+    <h1>BNB Swap</h1>
+
+    <section class="card" aria-label="BNB Swap">
+      <div class="tabs">
+        <button class="tab on" type="button">Swap</button>
+        <button class="tab" type="button">Status</button>
+        <span class="sp"></span>
+        <button class="ic gear" type="button" aria-label="Settings" data-toast="Settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+      </div>
+
+      <div class="promo">
+        <div class="promo-txt">
+          <h2 class="promo-h">Swap BNB for USDT, USDC or any BEP-20</h2>
+          <p class="promo-sub">Trade on BNB Chain from your own wallet. Gas is paid in BNB and every swap is signed by you.</p>
+        </div>
+        <div class="promo-grid" aria-hidden="true">
+          <span class="pico"><img src="assets/coin-bnb.svg" alt=""></span>
+          <span class="pico"><img src="assets/tether-usdt.svg" alt=""></span>
+          <span class="pico"><img src="assets/usd-coin-usdc.svg" alt=""></span>
+          <span class="pico"><img src="assets/ethereum-eth.svg" alt=""></span>
+        </div>
+      </div>
+
+      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Swap BNB</a></div>
+    </section>
+  </section>
+
+  <section class="learn" id="learn">
+    <p class="learn-h">Learn about BNB Swap</p>
+    <div class="lrow">
+      <details class="lcard" name="learn" id="overview"><summary><span>BNB basics</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How BNB Swap works</h2>
+<h3>Trading BNB Chain assets from your wallet</h3>
+<p><strong>BNB Swap</strong> is a non-custodial interface for exchanging BNB, USDT, USDC and other BEP-20 tokens on BNB Chain, also known as BSC. You connect a wallet such as MetaMask or Trust Wallet, pick a sell token and a buy token, and the swap settles on-chain.</p>
+<h3>Native BNB and BEP-20 tokens</h3>
+<p>BNB is the native coin of BNB Chain and pays for gas. Every other asset is a BEP-20 token, the chain's token standard, which follows the same model as Ethereum's ERC-20. When a pool needs the wrapped form of BNB, the router handles that step for you, so you can usually swap BNB directly.</p></div></details>
+
+      <details class="lcard" name="learn" id="compare"><summary><span>BNB vs tokens</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Selling BNB or selling a token</h2>
+<p>The starting asset decides whether you need an extra approval before the swap. Gas works the same way in both cases.</p>
+<div class="tbl"><table><caption>Swap from BNB vs swap from a BEP-20 token</caption><thead><tr><th scope="col"></th><th scope="col">From BNB</th><th scope="col">From a BEP-20 token</th></tr></thead><tbody><tr><th scope="row">Asset type</th><td>native coin</td><td>BEP-20 token</td></tr><tr><th scope="row">Approval</th><td>not needed</td><td>one-time allowance per token</td></tr><tr><th scope="row">Gas paid in</th><td>BNB</td><td>BNB</td></tr><tr><th scope="row">Cost</th><td>gas + pool or aggregator fee</td><td>gas + pool or aggregator fee, plus approval gas</td></tr></tbody></table></div>
+<h3>In practice</h3>
+<p>Swapping BNB for USDT or USDC is one transaction. Swapping USDT back into BNB needs an approval first if you have not used that token with this router before.</p></div></details>
+
+      <details class="lcard" name="learn" id="how"><summary><span>How to swap</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How to swap on BNB Chain</h2>
+<h3>Route and quote</h3>
+<p>The interface checks DEX pools on BNB Chain for a good price, then shows the expected output, the price impact and a slippage tolerance. Nothing is signed until you confirm the quote.</p>
+<h3>Step by step</h3>
+<ol>
+<li>Connect your wallet and make sure it is set to BNB Chain.</li>
+<li>Choose the sell token and the buy token, then enter an amount.</li>
+<li>Review the quote, route and estimated gas.</li>
+<li>Approve the sell token if the wallet asks for it; this is skipped for native BNB.</li>
+<li>Sign the swap; it settles on-chain and the bought token appears in your wallet.</li>
+</ol>
+<p>Add the buy token to your wallet by its contract address if it does not show up automatically.</p></div></details>
+
+      <details class="lcard" name="learn" id="fees"><summary><span>Fees &amp; gas</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What a BNB Chain swap costs</h2>
+<h3>Gas</h3>
+<p>Every transaction on BNB Chain, whether an approval or a swap, is paid for in BNB. The wallet shows the estimate before you sign. See the <a href="https://docs.bnbchain.org/" target="_blank" rel="nofollow noopener">BNB Chain docs</a> for network details.</p>
+<h3>Trading cost</h3>
+<p>A swap also carries price impact, your slippage tolerance and any pool or aggregator fee. All of these are reflected in the quoted output, so the amount you see is what you should expect to receive, within your slippage tolerance.</p>
+<h3>Keep BNB for gas</h3>
+<p>Holding USDT or USDC does not pay for gas. Leave a small BNB balance in the wallet, or you will not be able to approve or sign a swap.</p></div></details>
+
+      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Staying safe</h2>
+<h3>Non-custodial by design</h3>
+<p>You connect your own wallet and sign every transaction yourself. A swap interface routes and quotes; it never holds your funds or keys.</p>
+<h3>Before you sign</h3>
+<ul>
+<li>Verify the token contract address; lookalike BEP-20 tokens and fake stablecoins are common on BNB Chain.</li>
+<li>Approve only the amount you need and revoke allowances you no longer use.</li>
+<li>Check the quote, price impact and slippage before confirming.</li>
+<li>Be careful with new, thinly traded tokens, where prices can move sharply.</li>
+<li>Smart contracts can hold bugs, so risk is never zero.</li>
+</ul></div></details>
+
+      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>BNB Swap FAQ</h2>
+<h3>What can I do with BNB Swap?</h3>
+<p>You can swap BNB, USDT, USDC and other BEP-20 tokens on BNB Chain from your own wallet. The interface finds a route across DEX pools, shows a quote, and you sign the transaction yourself.</p>
+<h3>Do I need BNB to swap USDT or USDC?</h3>
+<p>Yes. Gas on BNB Chain is always paid in BNB, even when the token you are selling is a stablecoin. Keep a small BNB balance so you can sign the approval and the swap.</p>
+<h3>Why does a token swap ask for an approval first?</h3>
+<p>BEP-20 tokens need a one-time allowance before a router can move them on your behalf. Native BNB needs none. The approval is a separate transaction that costs a little gas.</p>
+<h3>Which wallets work with BNB Chain swaps?</h3>
+<p>Any wallet that supports BNB Chain and can connect to a web app, such as MetaMask or Trust Wallet. You keep the keys and approve each transaction in the wallet itself.</p>
+<h3>What is slippage and how should I set it?</h3>
+<p>Slippage is the gap between the quoted price and the price your swap actually executes at. A tight tolerance can make a swap fail when the market moves, while a loose one allows a worse price, so set it to match how liquid the pair is.</p>
+<h3>Is my BNB held by the site while swapping?</h3>
+<p>No. The swap runs from your wallet through on-chain contracts, and the interface never holds your funds or private keys. If you reject the transaction in your wallet, nothing happens.</p></div></details>
+    </div>
+  </section>
 </main>
-<section class="ca51a4c" id="sources" aria-labelledby="sources-title">
-<h2 class="c90d47a" id="sources-title">Sources</h2>
-<ul class="c190dbe"><li><a class="cdd70f4" href="https://docs.bnbchain.org/" rel="nofollow noopener" target="_blank">BNB Chain documentation</a></li>
-<li><a class="cdd70f4" href="https://bscscan.com/" rel="nofollow noopener" target="_blank">BscScan block explorer</a></li>
-<li><a class="cdd70f4" href="https://docs.pancakeswap.finance/" rel="nofollow noopener" target="_blank">PancakeSwap documentation</a></li>
-<li><a class="cdd70f4" href="https://en.wikipedia.org/wiki/Binance" rel="nofollow noopener" target="_blank">Binance — Wikipedia</a></li></ul>
-</section>
-<footer class="cc80d14"><p>Updated Nov 06, 2026</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
-</div>
+
+<footer>
+  <div class="foot"><span>&copy; 2026 BNB Swap</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; BNB Chain</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-(() => {
-  const amount = document.getElementById('amount');
-  const received = document.getElementById('received');
-  const fee = document.getElementById('fee');
-  const time = document.getElementById('time');
-  const error = document.getElementById('amount-error');
-  const format = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  let timer;
-  function update() {
-    const value = amount.valueAsNumber;
-    if (!Number.isFinite(value) || !amount.validity.valid) {
-      amount.setAttribute('aria-invalid', 'true');
-      error.textContent = 'Enter an amount from 1 to 1,000,000,000 with up to two decimal places.';
-      received.value = '—';
-      fee.value = '—';
-      time.value = '—';
-      return;
-    }
-    amount.removeAttribute('aria-invalid');
-    error.textContent = '';
-    const amountCents = Math.round(value * 100);
-    const feeCents = Math.round(amountCents * 0.0015 + 25);
-    const minutes = 2 + Math.ceil(Math.log10(value));
-    received.value = format.format((amountCents - feeCents) / 100);
-    fee.value = format.format(feeCents / 100);
-    time.value = minutes + '–' + (minutes + 2) + ' min';
-  }
-  amount.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(update, 180);
-  });
-  amount.addEventListener('change', () => {
-    clearTimeout(timer);
-    update();
-  });
-  update();
+(function(){
+"use strict";
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
+
+var toast=document.getElementById('toast'),tT;
+function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
+[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
+
+function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
+window.addEventListener('hashchange',openHash);openHash();
+[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
 })();
 </script>
-</body>
-</html>
+</body></html>

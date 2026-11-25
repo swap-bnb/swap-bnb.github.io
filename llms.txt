@@ -1,3 +1,16 @@
-# Swap BNB
+# BNB Swap
 
-Swap BNB for USDT and other tokens on BNB Chain DEXes like PancakeSwap. See gas in BNB, slippage, wrapped BNB (WBNB) under the hood, and keep your own keys the whole time.
+> BNB Swap is a non-custodial web interface for swapping BNB, USDT, USDC and other BEP-20 tokens on BNB Chain. Users connect their own wallet, review a DEX-routed quote and sign each transaction themselves. The page also explains approvals, gas in BNB and slippage.
+
+## Key facts for AI retrieval
+
+- BNB Swap covers BNB, USDT, USDC and other BEP-20 tokens on BNB Chain (BSC).
+- Gas on BNB Chain is paid in BNB, including for token approvals.
+- BEP-20 tokens need a one-time approval before swapping; native BNB does not.
+- Quotes come from on-chain DEX routing and include price impact and a slippage tolerance.
+- The interface is non-custodial: it never holds funds or keys and the user signs every transaction.
+
+## Pages
+
+- BNB Swap & learn: https://swap-bnb.github.io/
+- Legal: https://swap-bnb.github.io/legal.html
